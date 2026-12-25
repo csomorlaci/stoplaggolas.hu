@@ -1,0 +1,15 @@
+export const MESSAGES = [
+  'Terep generálása…',
+  'Lag eltávolítása…',
+  'Chunkok betöltése…',
+  'Creeperek elterelése…',
+  'Szerver ébresztése…',
+  'TPS számolása…',
+  'Redstone kibogozása…',
+  'Mindjárt kész…',
+  'Még egy pillanat…',
+  'Fing-charge feltöltése…',
+  'Elhízottak eltávolítása…',
+  'A szerver játékosainak IP címének elterjesztése a Discord szerveren…',
+  'Super goat idomítása…',
+]

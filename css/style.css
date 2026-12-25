@@ -1,0 +1,94 @@
+:root {
+  --color-text: #fff;
+  --color-text-shadow: #3f3f3f;
+  --color-background: #2b2019;
+  --color-bar: #80ff20;
+  --color-bar-track: #000;
+  --background-tile-size: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background) 0 0 / var(--background-tile-size);
+  color: var(--color-text);
+  font: bold 1.125rem/1.4 "Courier New", monospace;
+  image-rendering: pixelated;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  text-shadow: 2px 2px 0 var(--color-text-shadow);
+}
+
+.loader {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: clamp(0.5rem, 2.5dvh, 1.25rem);
+  min-block-size: 100dvh;
+  padding: clamp(0.5rem, 2.5dvh, 1.25rem) 1rem;
+  text-align: center;
+}
+
+.loader__title,
+.loader__percent,
+.loader__status {
+  margin: 0;
+}
+
+.loader__title {
+  font-size: 1.5rem;
+}
+
+.loader__percent {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Room for the longest message, so wrapping doesn't shift the layout. */
+.loader__status {
+  min-block-size: 1lh;
+
+  @media (width < 50rem) {
+    min-block-size: 2lh;
+  }
+
+  @media (width < 30rem) {
+    min-block-size: 3lh;
+  }
+}
+
+.loader__map {
+  inline-size: min(330px, 85vw, 45dvh);
+  aspect-ratio: 1;
+
+  @media (height < 30rem) {
+    inline-size: 36dvh;
+  }
+}
+
+.loader__bar {
+  appearance: none;
+  inline-size: min(400px, 90vw);
+  block-size: 22px;
+  padding: 2px;
+  border: 2px solid var(--color-text);
+  background: var(--color-bar-track);
+}
+
+/* These must stay separate: a browser drops a rule with a selector it doesn't know. */
+.loader__bar::-webkit-progress-bar {
+  background: var(--color-bar-track);
+}
+
+.loader__bar::-webkit-progress-value {
+  background: var(--color-bar);
+}
+
+.loader__bar::-moz-progress-bar {
+  background: var(--color-bar);
+}

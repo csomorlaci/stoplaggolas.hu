@@ -1,5 +1,19 @@
-<html>
-  <body>
-    <h1>stoplaggolas.hu</h1>
-  </body>
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>stoplaggolas.hu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="loader">
+    <h1 class="loader__title">stoplaggolas.hu</h1>
+    <p class="loader__percent">0%</p>
+    <canvas class="loader__map" aria-hidden="true"></canvas>
+    <progress class="loader__bar" max="1" value="0" aria-label="Betöltés"></progress>
+    <p class="loader__status"></p>
+  </main>
+</body>
 </html>
